@@ -1,4 +1,4 @@
-// shared-canon/src/temporal/__tests__/temporal.spec.ts | 1.3.0
+// shared-canon/src/temporal/__tests__/temporal.spec.ts | 1.3.2
 import { describe, expect, it } from "vitest";
 import { UtcInstantSchema } from "../schemas/instant.schema.js";
 import { LocalDateSchema, LocalDateTimeSchema, LocalMinuteSchema } from "../schemas/calendar.schema.js";
@@ -11,6 +11,7 @@ import { RecurringAlarmSchema } from "../schemas/recurring-alarm.schema.js";
 import { computeNextAlarmUtc } from "../utils/recurrence.utils.js";
 import { resolveWorkShift } from "../utils/shift.utils.js";
 import { fromEpochSeconds, getLocalDayEpochRange, toEpochSeconds } from "../utils/epoch.utils.js";
+import { formatLocalDate } from "../utils/format.utils.js";
 
 describe("temporal contracts", () => {
     it("accepts canonical UTC instants and rejects offsets", () => {
@@ -106,5 +107,14 @@ describe("temporal contracts", () => {
         const spring = getLocalDayEpochRange("2026-03-29", TimeZoneIdSchema.parse("Europe/Madrid"));
         expect(spring.endExclusive - spring.start).toBe(23 * 3_600);
         expect(getLocalDayEpochRange("2026-03-30", TimeZoneIdSchema.parse("Europe/Madrid")).start).toBe(spring.endExclusive);
+    });
+    it("shows the same calendar day whatever the process time zone", () => {
+        const cases = [
+            ["2027-01-01", "1 de enero de 2027"],
+            ["2027-03-28", "28 de marzo de 2027"],
+            ["2027-12-31", "31 de diciembre de 2027"],
+            ["2028-02-29", "29 de febrero de 2028"]
+        ] as const;
+        for (const [value, expected] of cases) expect(formatLocalDate(value, "es-ES")).toBe(expected);
     });
 });

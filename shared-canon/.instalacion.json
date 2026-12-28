@@ -1,7 +1,7 @@
 {
     "paquete": "shared-canon",
-    "version": "1.3.1",
-    "documento": "dm-perplexity-fechas-zonas-horarias.md v3.2.0",
+    "version": "1.3.2",
+    "documento": "dm-perplexity-fechas-zonas-horarias.md v3.4.1",
     "added": {
         "rootDependency": true,
         "workspace": true,
@@ -64,7 +64,7 @@
     },
     "files": {
         "src/schemas/domain.types.ts": "53b4623b71db53b0c10ae52717b24ab72887aaf385b893b189717018e3cf215e",
-        "package.json": "2116005eac25e6c925246e95020d7ac6aa1bb7772f5a03a41f4e3e1c74d9da94",
+        "package.json": "0711ab2e05df63a3bb3dc7a7a243b3b4eeec6943ec8b7d02511597e297687cc5",
         "tsconfig.json": "34117d0febca60601b02effa0aca13dadc1ab2ad1b3e7d4c88ee2deeaeae9502",
         "vitest.config.ts": "42fe58a36b2e3a0f278428d1b9256a64479a9545a6d3a080099f064ba356b768",
         "src/index.ts": "567236b296674218867d0eeb085f0831af44cacd1bf4f303c8a282f0f46f1ea4",
@@ -86,12 +86,12 @@
         "src/temporal/utils/recurrence.utils.ts": "001f6ab0f31acc96a4722ab023fb1a16ceec47c8ab6d3b9a3a3954d91cc625c5",
         "src/temporal/utils/shift.utils.ts": "2895fc5ad344ef71ee40e14f77a7534d3610c048f97fca451ba15ca4b2a3db08",
         "src/temporal/utils/epoch.utils.ts": "8b63f4e947523bc00b00a104e4ed9f4f77fb64674316e3e0708a6b7001a90ef8",
-        "src/temporal/__tests__/temporal.spec.ts": "4283c4532aa59aedd168e8448ab43dc9f989b42121bb74dfd3306d310c78cf66",
+        "src/temporal/__tests__/temporal.spec.ts": "8505e634dd3099897075bf296bc7a101445273455683921fff67ed318e7c3d21",
         "angular/temporal-preferences.store.ts": "478921568ace96ec14e5643dc99d31943d0fa564a80562280ec499d6019ac288",
         "src/schemas/order.schema.ts": "263a5bef541ee3380725487f34d5b3ef27c1e0baff1acf771119324c96b8cabd",
         "src/schemas/work-shift.schema.ts": "544fbc8226eae6b85c301ac16d477c02bdc5779bc6ae65366c7c4440e2e8350c",
         "src/schemas/recurring-alarm.schema.ts": "5aabfc45735a6913fb905d6006a2f85d34fca175e844bf4ea962f1525249b8e2",
-        "README.md": "64cea59239be33af4768784b074d5780f66e6b33579997915d817cdc161c9b8c",
+        "README.md": "74f79d4cced44aa808d5ff65e1b7f4735df0e46891c20846939de10cd35c3872",
         "scripts/sync-to-functions.mjs": "6351399f0f7d02620e6521d3942178fd8f0d352b765340fa59c662257a9d976f"
     }
 }
