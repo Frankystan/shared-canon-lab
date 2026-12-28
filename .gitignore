@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out-tsc/
+.angular/
+.firebase/
+*.log
+*.local
+.secret*
+service-account*.json
+*-firebase-adminsdk-*.json
+exportacion/
+firebase-export-*/
+# Configuración del proyecto real: la escribe `npm run configurar`
+/public/lab-config.json
+/.firebaserc

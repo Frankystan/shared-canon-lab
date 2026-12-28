@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(ownerField) {
+      return isSignedIn() && resource.data[ownerField] == request.auth.uid;
+    }
+
+    function hasApprovalRole() {
+      return isSignedIn() && request.auth.token.get('role', '') in ['supervisor', 'admin'];
+    }
+
+    // Lo que no se nombra aquí queda denegado
+    match /orders/{orderId} {
+      allow read: if isOwner('userId');
+      allow write: if false;
+    }
+
+    match /workShifts/{shiftId} {
+      allow read: if isOwner('employeeId');
+      allow write: if false;
+    }
+
+    match /recurringAlarms/{alarmId} {
+      allow read: if isOwner('userId');
+      allow write: if false;
+    }
+
+    match /conflictAudits/{auditId} {
+      allow read: if hasApprovalRole();
+      allow write: if false;
+    }
+
+    match /systemAlerts/{alertId} {
+      allow read: if hasApprovalRole();
+      allow write: if false;
+    }
+  }
+}

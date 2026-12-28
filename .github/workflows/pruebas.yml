@@ -1,0 +1,50 @@
+name: Pruebas en cuatro zonas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas (${{ matrix.tz }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tz: [UTC, Europe/Madrid, America/New_York, Asia/Tokyo]
+    env:
+      TZ: ${{ matrix.tz }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 27
+      - name: Caché de los emuladores
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: ${{ runner.os }}-firebase-emulators-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm --prefix functions ci
+      - name: shared-canon
+        run: npm test
+      - name: Functions contra el emulador
+        run: npm run test:functions
+      - name: Aplicación en Chrome
+        if: matrix.tz == 'Europe/Madrid'
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:navegador
