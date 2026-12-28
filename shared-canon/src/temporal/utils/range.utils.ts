@@ -45,7 +45,7 @@ function toNaiveUtc(value: string): number {
     const [hour, minute, secondPart = "00"] = timePart!.split(":");
     const [secondText, fraction = ""] = secondPart.split(".");
     const millisecond = Number(fraction.padEnd(3, "0").slice(0, 3) || "0");
-    return Date.UTC(year!, month! - 1, day!, Number(hour), Number(minute), Number(secondText), millisecond);
+    return +new Date(year!, month! - 1, day!, Number(hour), Number(minute), Number(secondText), millisecond);
 }
 
 /** Adelanta una hora INEXISTENTE lo que dura el salto (02:30 -> 03:30). Solo para horas en un hueco DST. */
